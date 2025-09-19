@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:0;}
+.container{max-width:450px;margin:100px auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,0.1);text-align:center;}
+h2{background:#000;color:#FFD700;font-weight:bold;font-size:24px;text-align:center;padding:10px;border-radius:4px;margin-bottom:20px;}
+input[type="password"]{width:100%;padding:10px;margin-top:10px;border:1px solid #ccc;border-radius:4px;}
+.btn{margin-top:20px;padding:14px 28px;border:none;border-radius:4px;cursor:pointer;font-size:18px;}
+.login-btn{background:#000;color:#FFD700;}
+.back-btn{background:#000;color:#FFD700;margin-top:15px;padding:12px 24px;border:none;border-radius:4px;cursor:pointer;}
+.table-container{max-width:900px;margin:30px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h3{font-weight:bold;font-size:22px;margin-bottom:15px;}
+.table-scroll{max-height:400px;overflow-y:auto;margin-top:20px;border:1px solid #ccc;}
+table{width:100%;border-collapse:collapse;}
+table,th,td{border:1px solid #ccc;}
+th,td{padding:12px;text-align:left;}
+th{background:#4CAF50;color:#fff;}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="container">
+  <h2>Admin Login</h2>
+  <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+  <br>
+  <button class="btn login-btn" onclick="checkPassword()">Login</button>
+  <br>
+  <button class="back-btn" onclick="goToFeedback()">Back</button>
+</div>
+
+<div id="adminPanel" style="display:none;">
+  <div class="table-container">
+    <h2>Admin Panel -- (Submitted Feedbacks)</h2>
+    <div class="table-scroll">
+      <table id="feedbackTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>USN</th>
+            <th>Course</th>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Rating</th>
+            <th>Comments</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button class="back-btn" onclick="goBackToLogin()">Back</button>
+  </div>
+</div>
+
+<script>
+function checkPassword(){
+  const password=document.getElementById("adminPassword").value;
+  if(password==="admin@18"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("adminPanel").style.display="block";
+    loadFeedback();
+  }else{
+    alert("Incorrect Password!");
+  }
+}
+
+function loadFeedback(){
+  let feedbackList=JSON.parse(localStorage.getItem('feedbacks'))||[];
+  let tableBody=document.querySelector("#feedbackTable tbody");
+  tableBody.innerHTML="";
+  if(feedbackList.length===0){
+    let row=document.createElement("tr");
+    let cell=document.createElement("td");
+    cell.colSpan=8;
+    cell.textContent="No feedback submitted yet.";
+    row.appendChild(cell);
+    tableBody.appendChild(row);
+  }else{
+    feedbackList.forEach(fb=>{
+      let row=document.createElement("tr");
+      row.innerHTML=`
+        <td>${fb.name}</td>
+        <td>${fb.email}</td>
+        <td>${fb.usn}</td>
+        <td>${fb.course}</td>
+        <td>${fb.subject}</td>
+        <td>${fb.faculty}</td>
+        <td>${fb.rating}</td>
+        <td>${fb.comments}</td>
+      `;
+      tableBody.appendChild(row);
+    });
+  }
+}
+
+function goBackToLogin(){
+  document.getElementById("adminPanel").style.display="none";
+  document.getElementById("loginPage").style.display="block";
+}
+function goToFeedback(){window.location.href="index.html";}
+</script>
+</body>
+</html>
